@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dynamic Font Loading Example</title>
+  <style>
+    /* 动态加载字体
+    @font-face {
+      font-family: 'CustomFont';
+      src: url('cs-font.ttf') format('truetype');
+      font-weight: normal;
+      font-style: normal;
+    }
+
+    body {
+      font-family: 'CustomFont', sans-serif;
+    } */
+  </style>
+</head>
+<body>
+  <h1 id="dynamic-text">这是一个使用自定义字体的标题</h1>
+  <p id="text-to-read">这是使用自定义字体的段落。</p>
+  <button id="speak-button">朗读文本</button>
+
+  <script>
+    // 动态加载字体
+    // const font = new FontFace('CustomFont', 'url(cs-font.ttf)');
+
+    // font.load().then(() => {
+    //   document.fonts.add(font);
+    //   document.getElementById('dynamic-text').style.fontFamily = 'CustomFont';
+    // }).catch(error => {
+    //   console.error('字体加载失败:', error);
+    // });
+
+    // 朗读文本功能
+    document.getElementById('speak-button').addEventListener('click', () => {
+      const textToRead = document.getElementById('text-to-read').innerText;
+      const utterance = new SpeechSynthesisUtterance(textToRead);
+      utterance.lang = 'zh-CN'; // 设置语言为中文
+      window.speechSynthesis.speak(utterance);
+    });
+
+  </script>
+</body>
+</html>
